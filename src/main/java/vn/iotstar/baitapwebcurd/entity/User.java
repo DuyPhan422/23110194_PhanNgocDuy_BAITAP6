@@ -1,48 +1,36 @@
 package vn.iotstar.baitapwebcurd.entity;
 
-import java.util.List;
-
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import java.io.Serializable;
 
 @Entity
+@Table(name = "users")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "users")
-public class User {
+public class User implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String email;
-    private String userName;
-    private String passWord;
+
+    @Column(length = 50, nullable = false, unique = true)
+    private String username;
+
+    @Column(length = 255, nullable = false)
+    private String password;
+
+    @Column(length = 100, columnDefinition = "NVARCHAR(100)")
     private String fullName;
-    private String phone;
-    private int roleid;
-    @Column(name = "image", nullable = true)
-    private String image;
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Category> categories;
-	public int getRoleid() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	public int getRoleid1() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	public void setRoleid(int i) {
-		// TODO Auto-generated method stub
-		
-	}
-	public void setPassWord(String newpass) {
-		// TODO Auto-generated method stub
-		
-	}
-	public String getUserName() {
+
+    @Column(length = 100)
+    private String email;
+
+    @Column(length = 20)
+    private String role; // ADMIN, USER
+
+	public String getRole() {
 		// TODO Auto-generated method stub
 		return null;
 	}

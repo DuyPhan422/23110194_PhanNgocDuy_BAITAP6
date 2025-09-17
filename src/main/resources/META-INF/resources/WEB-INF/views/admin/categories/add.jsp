@@ -1,40 +1,26 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-         pageEncoding="UTF-8"%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Insert title here</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
-</head>
-<body>
-<section class="row">
-    <div class="col-6 offset-3 mt-4">
-        <form action="<c:url value="/admin/categories/saveOrUpdate" />" method="POST">
-            <div class="card">
-                <div class="card-header">
-                    <h2>Add New Category</h2>
-                </div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <label for="categoryname" class="form-label">Category Name:</label>
-                        <input
-                                type="text" class="form-control" value="${category.categoryName}" id="name" name="categoryName"
-                                aria-describedby="nameid" placeholder="Category Name">
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer text-muted">
-                <a href="<c:url value="/admin/categories/add"/>" class="btn btn-secondary"><i class="fas fa-new"></i> New</a>
-                <a href="<c:url value="/admin/categories" />" class="btn btn-success"><i class="fas fa-bars"></i> List Categories</a>
-                <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i>
-                    <span>Submit</span>
-                </button>
-            </div>
-        </form>
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8"><title>Lưu Category</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head><body>
+<div class="container mt-4">
+  <h2><c:if test="${empty category.id}">Thêm</c:if><c:if test="${not empty category.id}">Sửa</c:if> Category</h2>
+  <form action="${pageContext.request.contextPath}/admin/categories/save" method="post">
+    <input type="hidden" name="id" value="${category.id}"/>
+
+    <div class="mb-3">
+      <label class="form-label">Tên</label>
+      <input class="form-control" name="categoryName" value="${category.categoryName}" required/>
     </div>
-</section>
-</body>
-</html>
+
+    <div class="mb-3">
+      <label class="form-label">Ảnh (URL)</label>
+      <input class="form-control" name="images" value="${category.images}"/>
+    </div>
+
+    <button class="btn btn-success">Lưu</button>
+    <a class="btn btn-secondary" href="${pageContext.request.contextPath}/admin/categories">Quay lại</a>
+  </form>
+</div>
+</body></html>

@@ -2,32 +2,22 @@ package vn.iotstar.baitapwebcurd.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
 
-@AllArgsConstructor
-@NoArgsConstructor
-@Data
+import java.io.Serializable;
+
 @Entity
-@Table(name="categories")
+@Table(name = "categories")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Category implements Serializable {
-    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(name="categoryName",columnDefinition = "NVARCHAR(255)")
+
+    @Column(name="categoryName", columnDefinition = "NVARCHAR(255)", nullable = false)
     private String categoryName;
 
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Video> videos = new ArrayList<>();
-
-        @ManyToOne
-        @JoinColumn(name = "user_id")
-        private User user;
-
-		public Object getVideos() {
-			// TODO Auto-generated method stub
-			return null;
-		}
+    @Column(columnDefinition = "NVARCHAR(MAX)")
+    private String images;
 }
